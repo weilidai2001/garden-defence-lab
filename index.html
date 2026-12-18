@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1d4a36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Garden Defence Lab: plan a garden as a little program, run the battle, then scrub through it to see why it worked. A strategy and coding lab for children.">
+  <title>Garden Defence Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- the list of experiments -->
+  <div id="home" class="screen">
+    <header class="home-head">
+      <div>
+        <h1>Garden Defence Lab</h1>
+        <p class="tagline">Plan the garden. Run the experiment. Think like a programmer.</p>
+        <p id="home-progress" class="progress"></p>
+      </div>
+      <div class="home-tools">
+        <div class="seg" role="group" aria-label="Screen type">
+          <button type="button" id="screen-colour">Colour screen</button>
+          <button type="button" id="screen-eink">E-ink screen</button>
+        </div>
+        <button type="button" id="btn-help">How it works</button>
+      </div>
+    </header>
+    <div id="chapters"></div>
+    <footer class="home-foot">Original characters and levels. Everything runs in this browser: no account, nothing sent anywhere.</footer>
+  </div>
+
+  <!-- one experiment -->
+  <div id="game" class="screen" hidden>
+    <header id="bar">
+      <button type="button" id="btn-home" class="bar-btn">‹ Experiments</button>
+      <div id="title"><span id="lvl-num"></span><span id="lvl-name"></span><span id="lvl-mode"></span></div>
+      <div id="plan-tabs" class="seg"><button type="button" data-plan="A">Plan A</button><button type="button" data-plan="B">Plan B</button></div>
+      <button type="button" id="btn-compare" class="bar-btn" hidden>Compare A · B</button>
+      <button type="button" id="btn-notebook" class="bar-btn">Notebook</button>
+      <button type="button" id="btn-brief" class="bar-btn" aria-label="About this experiment">?</button>
+    </header>
+    <main id="main">
+      <section id="left">
+        <div id="lawn-wrap">
+          <canvas id="lawn" aria-label="The garden"></canvas>
+          <div id="inspector" hidden></div>
+        </div>
+        <div id="plan-tools">
+          <div id="palette" role="group" aria-label="Plants"></div>
+          <p id="seed-info"></p>
+          <div class="waveplan-box"><canvas id="waveplan" aria-label="Wave plan: which invaders come, when and where"></canvas></div>
+        </div>
+        <div id="watch-tools" hidden>
+          <div id="trials" hidden></div>
+          <div id="scrub">
+            <div id="scrub-track"><div id="scrub-fill"></div><div id="scrub-marks"></div><div id="scrub-knob"></div></div>
+          </div>
+          <div id="transport">
+            <button type="button" data-t="start" aria-label="Back to the start">⏮</button>
+            <button type="button" data-t="back1">−1 s</button>
+            <button type="button" data-t="backtick" aria-label="Back one tick">‹</button>
+            <button type="button" data-t="play" id="btn-play" class="play">▶</button>
+            <button type="button" data-t="fwdtick" aria-label="Forward one tick">›</button>
+            <button type="button" data-t="fwd1">+1 s</button>
+            <button type="button" data-t="end" aria-label="Jump to the end">⏭</button>
+            <button type="button" data-t="speed" id="btn-speed">2×</button>
+            <button type="button" data-t="dir" aria-label="Play backwards or forwards">⇄</button>
+          </div>
+          <div id="status"><span>Time <b id="st-time">0:00.00</b></span><span>Sun <b id="st-sun">0</b></span><span id="st-wave"></span></div>
+        </div>
+      </section>
+      <aside id="right">
+        <div id="prog-head">
+          <h2 id="prog-title">My program</h2>
+          <button type="button" id="btn-code" class="small-btn">Code</button>
+        </div>
+        <div id="now-box" aria-live="polite"></div>
+        <div id="prog-add">
+          <button type="button" data-add="wait">+ WAIT</button>
+          <button type="button" data-add="waitUntil">+ WAIT UNTIL</button>
+          <button type="button" data-add="if">+ IF</button>
+        </div>
+        <div id="prog-list"></div>
+        <div id="log-box"><h3>What happened</h3><ul id="event-log"></ul></div>
+        <div id="prog-foot"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- two plans side by side -->
+  <div id="compare" class="screen" hidden>
+    <header id="cmp-bar">
+      <button type="button" id="cmp-close" class="bar-btn">‹ Back</button>
+      <h2>Compare Plan A and Plan B</h2>
+    </header>
+    <div id="cmp-main">
+      <div id="cmp-lawns">
+        <div class="cmp-lawn"><h3>Plan A <span id="cmp-a-status"></span></h3><div class="cmp-canvas"><canvas id="cmp-a"></canvas></div></div>
+        <div class="cmp-lawn"><h3>Plan B <span id="cmp-b-status"></span></h3><div class="cmp-canvas"><canvas id="cmp-b"></canvas></div></div>
+        <div id="cmp-controls">
+          <button type="button" data-ct="start">⏮</button>
+          <button type="button" data-ct="back">−1 s</button>
+          <button type="button" data-ct="play" id="cmp-play" class="play">▶</button>
+          <button type="button" data-ct="fwd">+1 s</button>
+          <div id="cmp-scrub"><div id="cmp-fill"></div></div>
+          <b id="cmp-time">0:00.00</b>
+        </div>
+      </div>
+      <div id="cmp-side"></div>
+    </div>
+  </div>
+
+  <div id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true"></div>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <noscript><p class="noscript">Garden Defence Lab needs JavaScript turned on.</p></noscript>
+</body>
+</html>

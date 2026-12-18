@@ -1,0 +1,1882 @@
+{
+ "first-sprout": {
+  "strength": 1.199,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   }
+  ]
+ },
+ "three-lanes": {
+  "strength": 1.399,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 4
+   }
+  ]
+ },
+ "shell-shock": {
+  "strength": 1.199,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 8
+   }
+  ]
+ },
+ "sunrise": {
+  "strength": 1.5,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 5
+   }
+  ]
+ },
+ "rush-hour": {
+  "strength": 1.571,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 4,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 0,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 0,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 3
+   }
+  ]
+ },
+ "frozen-lane": {
+  "strength": 1.285,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 2
+   }
+  ]
+ },
+ "beetle-boss": {
+  "strength": 1.677,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 0,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 4,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 0,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 0,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 4,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 4,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 4,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 4
+   }
+  ]
+ },
+ "wait-for-it": {
+  "strength": 1.399,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 7
+   }
+  ]
+ },
+ "mystery-lane": {
+  "strength": 1.384,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 5
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "beetle",
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 4
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "beetle",
+    "col": 0
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "slug",
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 7
+   },
+   {
+    "k": "W",
+    "s": 6
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 4
+   },
+   {
+    "k": "W",
+    "s": 1
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "T",
+    "s": 1
+   },
+   {
+    "k": "R",
+    "row": 2,
+    "n": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 8
+   },
+   {
+    "k": "T",
+    "s": 110
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "slug",
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 2,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 0,
+    "col": 7
+   },
+   {
+    "k": "R",
+    "row": 2,
+    "n": 3
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "C",
+    "plant": "sunbloom",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "slug",
+    "col": 4
+   },
+   {
+    "k": "C",
+    "plant": "hedge",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "slug",
+    "col": 5
+   }
+  ]
+ },
+ "double-trouble": {
+  "strength": 1.399,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 1
+   },
+   {
+    "k": "C",
+    "plant": "boomberry",
+    "rows": [
+     0,
+     1
+    ],
+    "inv": "beetle",
+    "col": 5
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     3,
+     4
+    ],
+    "inv": "beetle",
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 2,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 2,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 4,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 1,
+    "col": 2
+   }
+  ]
+ },
+ "the-general": {
+  "strength": 1.568,
+  "genome": [
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 1
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 2,
+    "col": 0
+   },
+   {
+    "k": "W",
+    "s": 20
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 4,
+    "col": 2
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "beetle",
+    "col": 5
+   },
+   {
+    "k": "T",
+    "s": 85
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "T",
+    "s": 50
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 0,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "C",
+    "plant": "puffball",
+    "rows": [
+     1,
+     3
+    ],
+    "inv": "snail",
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "P",
+    "plant": "puffball",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 3,
+    "col": 2
+   },
+   {
+    "k": "W",
+    "s": 1
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 0,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 3,
+    "col": 6
+   },
+   {
+    "k": "R",
+    "row": 4,
+    "n": 3
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 3,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 4,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 1,
+    "col": 5
+   },
+   {
+    "k": "W",
+    "s": 11
+   },
+   {
+    "k": "C",
+    "plant": "frost",
+    "rows": [
+     1,
+     3
+    ],
+    "inv": "slug",
+    "col": 3
+   },
+   {
+    "k": "R",
+    "row": 3,
+    "n": 1
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 0,
+    "col": 1
+   },
+   {
+    "k": "C",
+    "plant": "hedge",
+    "rows": [
+     1,
+     3
+    ],
+    "inv": "slug",
+    "col": 0
+   },
+   {
+    "k": "C",
+    "plant": "sunbloom",
+    "rows": [
+     1,
+     3
+    ],
+    "inv": "snail",
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 0,
+    "col": 3
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 8
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 6
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 4,
+    "col": 7
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 3,
+    "col": 3
+   },
+   {
+    "k": "C",
+    "plant": "spitter",
+    "rows": [
+     0,
+     4
+    ],
+    "inv": "beetle",
+    "col": 1
+   },
+   {
+    "k": "R",
+    "row": 1,
+    "n": 4
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 3,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "spitter",
+    "row": 1,
+    "col": 8
+   },
+   {
+    "k": "C",
+    "plant": "sunbloom",
+    "rows": [
+     1,
+     3
+    ],
+    "inv": "slug",
+    "col": 4
+   },
+   {
+    "k": "P",
+    "plant": "frost",
+    "row": 3,
+    "col": 5
+   },
+   {
+    "k": "W",
+    "s": 5
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 1,
+    "col": 0
+   },
+   {
+    "k": "P",
+    "plant": "hedge",
+    "row": 1,
+    "col": 2
+   },
+   {
+    "k": "P",
+    "plant": "sunbloom",
+    "row": 2,
+    "col": 6
+   },
+   {
+    "k": "T",
+    "s": 155
+   },
+   {
+    "k": "W",
+    "s": 80
+   },
+   {
+    "k": "P",
+    "plant": "boomberry",
+    "row": 1,
+    "col": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Sprites</title>
+<style>body{margin:0;background:#ddd;font:12px sans-serif} canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { drawPlant, drawInvader, drawSeed, drawSunToken, drawBurst } from '../js/art.js';
+const c = document.getElementById('c');
+const dpr = devicePixelRatio || 1;
+const W = 1100, H = 760;
+c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+const s = 100;
+function frame(t) {
+  ctx.clearRect(0, 0, W, H);
+  for (const [row, mono] of [[0, false], [3, true]]) {
+    ctx.fillStyle = mono ? '#fff' : '#8cc46a';
+    ctx.fillRect(0, row * s * 1.2, W, s * 3.4);
+    const y0 = row * s * 1.2 + s * 0.6;
+    const plants = [['sunbloom', {}], ['spitter', {shotAge: (t % 1500)}], ['frost', {}], ['hedge', {hpFrac: 1}], ['hedge', {hpFrac: 0.5}], ['hedge', {hpFrac: 0.2}], ['puffball', {state: 0, armFrac: 0.4}], ['puffball', {state: 1}], ['boomberry', {state: 2, fuseFrac: 0.5}], ['boomberry', {}]];
+    plants.forEach(([p, o], i) => drawPlant(ctx, p, 55 + i * 105, y0, s, Object.assign({ t, mono }, o)));
+    const inv = [['slug', {}], ['slug', {biting: true}], ['snail', {}], ['snail', {armourFrac: 0.3, hpFrac: 0.4}], ['snail', {armourGone: true, hpFrac: 0.2}], ['beetle', {}], ['beetle', {biting: true, armourFrac: 0.3, hpFrac: 0.5}], ['beetle', {slowed: true}], ['snail', {slowed: true}]];
+    inv.forEach(([p, o], i) => drawInvader(ctx, p, 60 + i * 115, y0 + s * 1.15, s, Object.assign({ t, mono }, o)));
+    drawSeed(ctx, 60, y0 + s * 2.2, s, false, mono);
+    drawSeed(ctx, 120, y0 + s * 2.2, s, true, mono);
+    drawSunToken(ctx, 200, y0 + s * 2.2, s, 1, mono);
+    ['boomberry', 'puffball', 'hit', 'poof', 'leaves'].forEach((k, i) => drawBurst(ctx, k, 330 + i * 160, y0 + s * 2.2, s, ((t / 1500) % 1), 3, mono));
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

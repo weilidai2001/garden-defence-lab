@@ -1,0 +1,12 @@
+{
+  "name": "garden-defence-lab",
+  "private": true,
+  "type": "module",
+  "description": "A strategy and coding lab for children: plan a garden as a little program, run the battle, then scrub through the replay to see why it worked.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "balance": "node tools/balance.mjs",
+    "start": "python3 -m http.server 8671 --bind 127.0.0.1"
+  },
+  "license": "MIT"
+}
