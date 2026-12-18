@@ -1568,8 +1568,7 @@ button.on {
 }
 
 @media (max-width: 760px) {
-  #lvl-mode,
-  #btn-compare {
+  #lvl-mode {
     display: none;
   }
 
