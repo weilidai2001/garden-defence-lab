@@ -36,6 +36,28 @@ come in different rows, and it must win all of them. That's where `IF` earns its
 All characters are original: Sunbloom, Seed Spitter, Hedge, Puffball, Boom Berry and Frost
 Spitter against Slugs, Snails and Beetles.
 
+## Music and sound
+
+Three pieces of music and a sound for what happens in the battle, all original and all made by
+the page as it plays (Web Audio): there are no audio files, so nothing to license, credit or
+download, and the offline copy stays small.
+
+- **Morning in the garden** on the list of experiments, **Thinking it over** (slow, no drums)
+  while you plan or compare, and **Snail parade** while a battle plays.
+- The battle is heard as it plays forward: seeds hitting (higher for the top rows), sun arriving,
+  plants sprouting, Puffballs getting ready and bursting, Boom Berries, invaders defeated (each
+  kind its own), plants eaten, a horn for each wave and an alarm for a breach. The program is
+  heard too: a blip up or down when an IF chooses, a ding when a WAIT UNTIL comes true. A battle
+  ends with a jingle, a bigger one the first time an experiment is solved.
+- Busy moments are thinned out (`js/cues.js`): the same sound never repeats faster than a set
+  gap, the big moments win, and at 10× only the big moments sound. Playing backwards or dragging
+  the timeline only ticks.
+- **Music** and **Sounds** switch separately on the home page; the speaker button on an
+  experiment turns both off or on. Nothing plays until the first tap (browsers require one), and
+  sound pauses while the page is hidden. On an iPad, silent mode mutes it.
+- [`tools/sounds.html`](tools/sounds.html) is a sound board: play any piece, jingle or effect,
+  and measure their levels.
+
 ## Difficulty
 
 The brief was: the best plan should definitely win, a plan about 80% as good should still
@@ -85,7 +107,7 @@ No build step: plain ES modules.
 
 ```bash
 npm start        # http://127.0.0.1:8671
-npm test         # engine, program editing and every level's saved best plan
+npm test         # engine, program editing, every level's saved best plan, music and sound cues
 ```
 
 Re-tune a level after changing it:
@@ -102,7 +124,9 @@ node tools/balance.mjs 4 --seed 1 --iters 3000    # by number or id; add --save 
 - `js/art.js`, `js/lawn.js` – all drawing, in colour and in black and white
 - `js/app.js` – screens, the program editor, the replay player and compare
 - `js/explain.js` – plain-language results, observations and the code view
-- `tools/lab.mjs`, `tools/balance.mjs` – the balancing search
+- `js/sound.js` – the synthesiser, the sound effects and the music player; `js/tracks.js` – the
+  music, written out bar by bar; `js/cues.js` – which battle events are heard
+- `tools/lab.mjs`, `tools/balance.mjs` – the balancing search; `tools/sounds.html` – the sound board
 - `docs/design.md` – rules and design notes
 
 ## Licence

@@ -9,6 +9,8 @@ import { Lawn, iconCanvas } from './lawn.js';
 import { drawInvader } from './art.js';
 import * as P from './program.js';
 import { attachFlat, blockText, conditionText, cursorText, eventText, firstDifference, nextQuestion, observations, opWords, programCode } from './explain.js';
+import * as sound from './sound.js';
+import { BattleSounds } from './cues.js';
 
 const STORE = 'garden-defence-lab:v1';
 const SPEEDS = [0.5, 1, 2, 4, 10];
@@ -33,6 +35,8 @@ function load() {
     levels: d.levels && typeof d.levels === 'object' ? d.levels : {},
     notebook: d.notebook && typeof d.notebook === 'object' ? d.notebook : {},
     seenHelp: !!d.seenHelp,
+    music: d.music !== false,
+    sfx: d.sfx !== false,
   };
 }
 
@@ -73,6 +77,8 @@ let lawn = null;
 let compareState = null;
 let dirty = true;
 let lastWatchTick = -1;
+let firstSolve = false;
+const cues = new BattleSounds();
 
 const plan = () => levelState(level.id).plans[levelState(level.id).active];
 const planKey = () => levelState(level.id).active;
@@ -84,6 +90,8 @@ const endMs = () => (run() ? run().endTick * TICK_MS : 0);
 function boot() {
   document.body.classList.toggle('eink', store.eink);
   lawn = new Lawn($('#lawn'));
+  sound.install();
+  bindSound();
   bindHome();
   bindGame();
   bindModal();
@@ -94,8 +102,113 @@ function boot() {
   });
   document.addEventListener('keydown', onKey);
   showHome();
+  syncSound();
   requestAnimationFrame(loop);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// ---- sound --------------------------------------------------------------------------------------
+
+// Cheerful music on the list of experiments, calm music while planning or comparing, a march
+// while a battle plays.
+function screenMusic() {
+  if (compareState) return 'planning';
+  if (!level) return 'garden';
+  return mode === 'watch' ? 'battle' : 'planning';
+}
+
+function syncSound() {
+  sound.setPrefs(store.music, store.sfx);
+  sound.music(screenMusic());
+  renderSoundButtons();
+}
+
+function speakerIcon(on) {
+  return (
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>' +
+    (on
+      ? '<path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+      : '<path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') +
+    '</svg>'
+  );
+}
+
+function renderSoundButtons() {
+  for (const [id, on] of [['#pref-music', store.music], ['#pref-sfx', store.sfx]]) {
+    const el = $(id);
+    if (!el) continue;
+    el.classList.toggle('on', on);
+    el.setAttribute('aria-pressed', String(on));
+  }
+  const on = store.music || store.sfx;
+  const b = $('#btn-sound');
+  if (!b) return;
+  b.innerHTML = speakerIcon(on);
+  b.setAttribute('aria-pressed', String(on));
+  b.setAttribute('aria-label', on ? 'Sound is on. Tap to turn music and sounds off.' : 'Sound is off. Tap to turn music and sounds on.');
+  b.title = on ? 'Sound off' : 'Sound on';
+}
+
+// One stretch of the battle has just played: let it be heard.
+function battleSounds(fromMs, toMs) {
+  const r = run();
+  if (!r || !store.sfx) return;
+  for (const c of cues.between(r.events, fromMs, toMs, player.speed, performance.now())) sound.sfx(c.name, Object.assign({ delay: c.delay }, c.opts));
+}
+
+// The sound each plain button makes. The first match wins; null means the button's own code
+// picks its sound (planting, block buttons, Run, the sound switches, seeking).
+const CLICK_SFX = [
+  ['#pref-music, #pref-sfx, #btn-sound, [data-foot="run"], #prog-list', null],
+  ['[data-level]', 'whoosh'],
+  ['#btn-home, #cmp-close, [data-foot="edit"], .close-insp', 'back'],
+  ['#btn-help, #btn-brief, #btn-notebook, [data-foot="result"]', 'page'],
+  ['#btn-compare, [data-trial], [data-cseek], [data-seek]', 'whoosh'],
+  ['#screen-colour, #screen-eink, #plan-tabs, #btn-code, [data-ctrial]', 'tick'],
+  ['#palette [data-plant]', 'pick'],
+  ['[data-predict], [data-load]', 'select'],
+  ['[data-t="play"], [data-ct="play"]', 'tap'],
+  ['[data-t="speed"], [data-t="dir"], [data-ct]', 'tick'],
+  ['[data-tip]', 'chime'],
+  ['.modal-buttons .primary', 'select'],
+  ['.modal-buttons button', 'tap'],
+  ['.modal-body button', 'tick'],
+];
+
+function bindSound() {
+  // (a page cached before sound existed has none of these buttons)
+  const on = (id, fn) => $(id) && $(id).addEventListener('click', fn);
+  on('#pref-music', () => {
+    store.music = !store.music;
+    save();
+    syncSound();
+  });
+  on('#pref-sfx', () => {
+    store.sfx = !store.sfx;
+    save();
+    syncSound();
+    sound.sfx('select');
+  });
+  on('#btn-sound', () => {
+    const both = !(store.music || store.sfx);
+    store.music = both;
+    store.sfx = both;
+    save();
+    syncSound();
+    sound.sfx('select');
+  });
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!e.target.closest) return;
+      for (const [sel, name] of CLICK_SFX) {
+        if (!e.target.closest(sel)) continue;
+        if (name) sound.sfx(name);
+        return;
+      }
+    },
+    true,
+  );
 }
 
 // ---- home --------------------------------------------------------------------------------------
@@ -111,6 +224,7 @@ function showHome() {
   $('#home-progress').textContent = solved ? solved + ' of ' + LEVELS.length + ' experiments solved' : LEVELS.length + ' experiments';
   $('#screen-colour').classList.toggle('on', !store.eink);
   $('#screen-eink').classList.toggle('on', store.eink);
+  sound.music(screenMusic());
   const list = $('#chapters');
   list.innerHTML = '';
   for (const ch of CHAPTERS) {
@@ -196,6 +310,7 @@ function openLevel(id) {
 }
 
 function renderAll() {
+  sound.music(screenMusic());
   $('#game').dataset.mode = mode;
   $('#plan-tools').hidden = mode !== 'plan';
   $('#watch-tools').hidden = mode !== 'watch';
@@ -585,10 +700,12 @@ function runExperiment() {
   const prog = plan();
   const errs = validateProgram(prog, level);
   if (errs.length) {
+    sound.sfx('nope');
     toast(errs[0].msg);
     return;
   }
   if (!P.numbered(prog).length) {
+    sound.sfx('nope');
     toast('Add some plants first: pick one below the lawn, then tap a tile.');
     return;
   }
@@ -597,6 +714,7 @@ function runExperiment() {
   const st = levelState(level.id);
   st.tries++;
   const win = passed(runs);
+  firstSolve = win && !st.solved;
   if (win) st.solved = true;
   const book = store.notebook[level.id] || (store.notebook[level.id] = []);
   book.unshift({
@@ -620,6 +738,7 @@ function runExperiment() {
   player.playing = !store.eink;
   if (store.eink) player.speed = 1;
   lastWatchTick = -1;
+  sound.sfx('go');
   renderAll();
   renderTrials();
   renderMarkers();
@@ -666,7 +785,15 @@ function renderMarkers() {
   box.appendChild(frag);
 }
 
-function seek(ms) {
+let lastStep = 0;
+
+// quiet: a jump the game makes itself (a new battle, Watch again), not one the player asked for
+function seek(ms, quiet) {
+  const now = Date.now();
+  if (!quiet && now - lastStep > 60) {
+    sound.sfx('step');
+    lastStep = now;
+  }
   player.time = Math.max(0, Math.min(endMs(), ms));
   dirty = true;
   renderStatus();
@@ -682,8 +809,9 @@ function stopPlaying() {
 
 function showResult() {
   stopPlaying();
-  shownResult = true;
   const win = passed(runs);
+  if (!shownResult) sound.stinger(win ? (firstSolve ? 'solved' : 'win') : 'lose');
+  shownResult = true;
   const r = run();
   const lost = runs.filter((x) => x.outcome !== 'win').length;
   let head;
@@ -716,7 +844,7 @@ function showResult() {
       '<p class="question">' + esc(nextQuestion(r, level)) + '</p>' +
       '</div>',
     [
-      { label: 'Watch again', act: () => { closeModal(); seek(0); player.playing = !store.eink; } },
+      { label: 'Watch again', act: () => { closeModal(); seek(0, true); player.playing = !store.eink; } },
       { label: 'Change the plan', act: () => { closeModal(); toPlan(); } },
       { label: 'Try a change in Plan ' + (planKey() === 'A' ? 'B' : 'A'), act: () => { closeModal(); copyToOther(); } },
       ...(st.plans.A && st.plans.B ? [{ label: 'Compare A and B', act: () => { closeModal(); openCompare(); } }] : []),
@@ -806,6 +934,7 @@ function onLawnDown(e) {
   const pt = lawnPoint(e);
   if (mode === 'watch') {
     const thing = lawn.thingAt(run(), player.time, pt.x, pt.y);
+    if (thing) sound.sfx('tap');
     inspect = thing;
     renderInspector();
     dirty = true;
@@ -853,6 +982,7 @@ function onLawnUp(e) {
     const ids = here.map((x) => x.ins.id);
     const i = ids.indexOf(selected);
     selected = ids[(i + 1) % ids.length];
+    sound.sfx('tick');
     branchTarget = null;
     renderProgram();
     dirty = true;
@@ -864,18 +994,22 @@ function onLawnUp(e) {
 function addPlant(tile) {
   const bad = tileProblem(tile.row, tile.col);
   if (bad) {
+    sound.sfx('nope');
     toast(bad);
     return;
   }
   if (!pick) {
+    sound.sfx('nope');
     toast('Pick a plant first.');
     return;
   }
   const limits = level.limits || {};
   if (limits[pick] !== undefined && (plantCounts(plan())[pick] || 0) >= limits[pick]) {
+    sound.sfx('nope');
     toast('This experiment has only ' + limits[pick] + ' ' + PLANTS[pick].name + 's.');
     return;
   }
+  sound.sfx('sprout');
   const block = { type: 'plant', plant: pick, row: tile.row, col: tile.col, failure: 'wait' };
   P.insert(plan(), block, selected ? { after: selected } : branchTarget);
   selected = block.id;
@@ -889,11 +1023,13 @@ function addPlant(tile) {
 function moveBlockTo(id, tile) {
   const bad = tileProblem(tile.row, tile.col);
   if (bad) {
+    sound.sfx('nope');
     toast(bad);
     return;
   }
   const f = P.find(plan(), id);
   if (!f) return;
+  sound.sfx('move');
   f.ins.row = tile.row;
   f.ins.col = tile.col;
   selected = id;
@@ -914,6 +1050,7 @@ function onProgramClick(e) {
   }
   const addHere = e.target.closest('.add-here');
   if (addHere) {
+    sound.sfx('tick');
     branchTarget = addHere.dataset.owner ? { owner: addHere.dataset.owner, branch: addHere.dataset.branch } : null;
     selected = null;
     renderProgram();
@@ -928,10 +1065,12 @@ function onProgramClick(e) {
   const cond = e.target.closest('[data-cond]');
   const blk = e.target.closest('.blk');
   if (cond && blk && selected === blk.dataset.id) {
+    sound.sfx('tap');
     editCondition(blk.dataset.id);
     return;
   }
   if (blk) {
+    sound.sfx('tick');
     selected = selected === blk.dataset.id ? null : blk.dataset.id;
     moving = null;
     branchTarget = null;
@@ -940,10 +1079,14 @@ function onProgramClick(e) {
   }
 }
 
+// The sound of each button on a block; the rest tick.
+const BLOCK_SFX = { copy: 'blockAdd', delete: 'remove', move: 'tap', cond: 'tap' };
+
 function blockAction(act, id) {
   const prog = plan();
   const f = P.find(prog, id);
   if (!f) return;
+  sound.sfx(BLOCK_SFX[act] || 'tick');
   if (act === 'up' || act === 'down') P.move(prog, id, act === 'up' ? -1 : 1);
   else if (act === 'copy') {
     const c = P.duplicate(prog, id);
@@ -974,6 +1117,7 @@ function addBlock(type) {
   if (type === 'wait') block = { type: 'wait', seconds: 10 };
   else if (type === 'waitUntil') block = { type: 'waitUntil', cond: { type: 'compare', m: 'sun', op: '>=', v: 150 } };
   else block = { type: 'if', cond: { type: 'compare', m: 'row', row: activeRows(level)[0], inv: 'any', op: '>', v: 0 }, then: [], else: [] };
+  sound.sfx('blockAdd');
   P.insert(plan(), block, selected ? { after: selected } : branchTarget);
   selected = block.id;
   if (type === 'if') branchTarget = null;
@@ -1118,6 +1262,7 @@ function showHelp() {
       '<li><b>Observe.</b> Drag the timeline to go backwards and forwards. Tap a plant or an invader to look closer.</li>' +
       '<li><b>Improve.</b> Copy your plan to Plan B, change ONE thing, and compare the two.</li></ol>' +
       '<p>The same plan always gives the same battle, so a change you make is the only reason the result changes. That is how scientists test ideas.</p>' +
+      '<p>Listen while the battle plays: seeds hitting, sun arriving, bursts, invaders defeated, plants eaten. Your program makes sounds too: a blip when an IF chooses, a ding when a WAIT UNTIL comes true. Turn music and sounds off on the home page, or with the speaker button at the top. No sound on an iPad? Check that silent mode is off (the bell in Control Center).</p>' +
       '<p class="small">Invaders: Slug 200 health, Snail 560 (with a shell), Beetle 1300. They crawl one tile every 4 seconds and bite plants for 100 damage a second.</p></div>',
     [{ label: 'Got it', primary: true, act: closeModal }],
   );
@@ -1179,6 +1324,7 @@ function openCompare() {
     lawnB: new Lawn($('#cmp-b')),
   };
   $('#compare').hidden = false;
+  sound.music(screenMusic());
   renderCompare();
   layoutCompare();
 }
@@ -1359,7 +1505,7 @@ function bindGame() {
     renderTrials();
     renderMarkers();
     renderProgram();
-    seek(0);
+    seek(0, true);
     player.playing = !store.eink;
   });
   // transport
@@ -1412,6 +1558,7 @@ function bindGame() {
   $('#cmp-close').addEventListener('click', () => {
     $('#compare').hidden = true;
     compareState = null;
+    sound.music(screenMusic());
   });
   $('#compare').addEventListener('click', (e) => {
     const c = compareState;
@@ -1467,6 +1614,7 @@ function onKey(e) {
     const step = e.shiftKey ? TICK_MS : 1000;
     if (e.key === ' ') {
       player.playing = !player.playing;
+      sound.sfx('tap');
       e.preventDefault();
     } else if (e.key === 'ArrowLeft') seek(player.time - step);
     else if (e.key === 'ArrowRight') seek(player.time + step);
@@ -1513,6 +1661,7 @@ function loop(now) {
   if (!level || $('#game').hidden) return;
   if (mode === 'watch' && run()) {
     if (player.playing) {
+      const before = player.time;
       if (mono) {
         // e-ink: jump a whole second at a time, so the screen only changes once a second
         player.stepAcc += dt * player.speed;
@@ -1536,6 +1685,7 @@ function loop(now) {
         player.playing = false;
         renderStatus();
       }
+      if (player.time > before) battleSounds(before, player.time);
       if (dirty) {
         renderStatus();
         updateDebugger();

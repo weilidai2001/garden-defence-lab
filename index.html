@@ -28,6 +28,10 @@
           <button type="button" id="screen-colour">Colour screen</button>
           <button type="button" id="screen-eink">E-ink screen</button>
         </div>
+        <div class="seg sound-seg" role="group" aria-label="Sound">
+          <button type="button" id="pref-music" aria-pressed="true">♪ Music</button>
+          <button type="button" id="pref-sfx" aria-pressed="true">Sounds</button>
+        </div>
         <button type="button" id="btn-help">How it works</button>
       </div>
     </header>
@@ -43,6 +47,7 @@
       <div id="plan-tabs" class="seg"><button type="button" data-plan="A">Plan A</button><button type="button" data-plan="B">Plan B</button></div>
       <button type="button" id="btn-compare" class="bar-btn" hidden>Compare A · B</button>
       <button type="button" id="btn-notebook" class="bar-btn">Notebook</button>
+      <button type="button" id="btn-sound" class="bar-btn icon-btn" aria-pressed="true" aria-label="Sound"></button>
       <button type="button" id="btn-brief" class="bar-btn" aria-label="About this experiment">?</button>
     </header>
     <main id="main">
